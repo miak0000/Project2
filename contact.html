@@ -11,81 +11,95 @@
     <title>UTM Cafe-Contact Us</title>
 </head>
 <body>
-    <nav class="navbar md:navbar-expand bg-1">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="index.html">UTM Cafe</a>
-    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer" aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon" aria-hidden="true"></span>
-    </button>
-    <dialog class="drawer drawer-end" tabindex="-1" id="navbarDrawer" aria-labelledby="navbarDrawerLabel">
-      <div class="drawer-header">
-        <h5 class="drawer-title" id="navbarDrawerLabel">Menu</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
-      </div>
-      <div class="drawer-body mb-2 md:mb-0">
-        <ul class="nav navbar-nav me-auto">
-          <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">Link</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="contact.html">Contact</a>
-          </li>
-        </ul>
-      </div>
-    </dialog>
-  </div>
-</nav>
+<header class="site header">
+        <nav class="navbar sm:navbar-expand" aria-label="Main">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">UTM Cafe</a>
+                <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon" aria-hidden="true"></span>
+                </button>
+                <dialog class="drawer drawer-end" id="mainMenu" aria-labelledby="mainMenuTitle">
+                        <div class="drawer-header">
+                            <h5 class="drawer-title" id="mainMenuTitle">Menu</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+                        </div>
+                    <div class="drawer-body">
+                        <div class="nav nav-pills navbar-nav">
+                            <a class="nav-link active" aria-current="page" href="index.html">Menu</a>
+                            <a class="nav-link" href="detail.html">Featured item</a>
+                            <a class="nav-link" href="contact.html">Contact</a>
+                        </div>
+                        <button type="button" id="themeBtn" class="btn-subtle theme-secondary" aria-pressed="false">Dark mode</button>
+                        <p id="count" role="status" aria-live="polite"></p>
+                        <p>Saved: <span id="savedCount">0</span></p>
+                    </div>
+                </dialog>
+            </div>
+        </nav>
+    </header>
 
-<div class="container mt-5">
-    <h1 class="mb-4">Contact Us</h1>
-<form>
-  <div class="row g-3 mb-3">
-    <div class="col-12 md:col-6 form-field">
-        <label for="firstName" class="form-label">First Name</label>
-        <input type="text" class="form-control" id="firstName" required>
-    </div>
+  <main class="container">
+    <h1 id="pageTitle">Contact us</h1>
+    <p class="lead-text">Questions about the menu, allergies or catering? Send us a message and we will reply by email.</p>
+      <form id="contactForm" class="contact-form" novalidate>
+          <div class="row g-3">
+            <div class="md:col-6 form-field">
+                <label for="firstName" class="form-label">First name</label>
+                <input type="text" class="form-control" id="firstName" autocomplete="given-name" required aria-describedby="firstNameFeedback">
+              <div id="firstNameFeedback" class="invalid-feedback"></div>
+            </div>
+            <div class="md:col-6 form-field">
+              <label for="lastName" class="form-label">Last name</label>
+              <input type="text" class="form-control" id="lastName" autocomplete="family-name" required aria-describedby="lastNameFeedback">
+              <div id="lastNameFeedback" class="invalid-feedback"></div>
+            </div>
+          </div>
+          
+          <div class="form-field">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" required aria-describedby="emailFeedback">
+            <div id="emailFeedback" class="invalid-feedback"></div>
+          </div>
+            
+          <div class="form-field">
+            <label for="topic" class="form-label">Topic</label>
+            <select class="form-select" id="topic" required aria-describedby="topicFeedback">
+              <option value="">Select a topic</option>
+              <option value="menu">the menu</option>
+              <option value="allergies and dietary needs">Allergies and dietary needs</option>
+              <option value="catering">Catering</option>
+              <option value="feedback">Feedback</option>
+            </select>
+              <div id="topicFeedback" class="invalid-feedback"></div>
 
-    <div class="col-12 md:col-6 form-field">
-        <label for="lastName" class="form-label">Last Name</label>
-        <input type="text" class="form-control" id="lastName" required>
-    </div>
+          <div class="form-field">
+            <label for="message" class="form-label">Message</label>
+            <textarea class="form-control" id="message" rows="5" required minlength="10" maxlength="500" aria-describedby="messageFeedback messageCount"></textarea>
+            <div id="messageFeedback" class="invalid-feedback"></div>
+            <p class="char-count" id="messageCount">0 / 500 characters</p>
+          </div>
 
-    <div class="mb-3 form-field">
-        <label for="email" class="form-label">Email address</label>
-        <input type="email" class="form-control" id="email" placeholder="name@example.com" required>
-        <div id="emailHelp" class="form-text">We’ll never share your email with anyone else.</div>
-    </div>
+          <div class="form-field consent-field">
+            <input type="checkbox" id="consent" class="check" required aria-describedby="consentFeedback">
+            <label for="consent">I agree to be contacted by email about this message</label>
+            <div id="consentFeedback" class="invalid-feedback"></div>
+          </div>
+        
+          <button type="submit" class="btn-solid theme-primary">Send message</button>
+      </form>
 
-    <div class="mb-3 form-field">
-      <label for="topic" class="form-label">Subject</label>
-      <select class="form-select" id="topic" required>
-        <option value="" selected disabled>Choose a topic...</option>
-        <option value="events">Club Events & Tickets</option>
-        <option value="membership">Joining a Club</option>
-        <option value="general">General Inquiry</option>
-      </select>
-    </div>
+    <!-- JavaScript shows the confirmation message here -->
+    <div id="confirmBox" class="confirm-box d-none" role="status" tabindex="-1"></div>
 
-    <div class="mb-3 form-field">
-      <label for="message" class="form-label">Message</label>
-      <textarea class="form-control" id="message" rows="4" required></textarea>
-    </div>
+  </main>
 
-    <div class="mb-3 form-field">
-      <input type="checkbox" id="consent" class="check" required>
-      <label for="consent">I agree to be contacted regarding my inquiry.</label>
-    </div>
-
-  <button type="submit" class="btn-solid theme-primary">Submit</button>
-</form>
-</div>
-
-<footer class="text-center">
-    <p>&copy; What2Do</p>
-</footer>
+  <footer class="container my-5">
+      <p>&copy; 2026 Campus Cafe. CCT360 Project 2.</p>
+      <ul class="footer-links">
+        <li><a href="https://github.com/YOUR-USERNAME/YOUR-REPO">GitHub</a></li>
+        <li><a href="mailto:mia.kang@mail.utoronto.ca">Email</a></li>
+      </ul>
+  </footer>
 
 </body>
 </html>
