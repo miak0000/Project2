@@ -41,11 +41,11 @@
 
     <main id="main" class="container detail-main">
 
-    <section class="detail-hero" aria-labelledby="itemTitle">
-      <p class="eyebrow" id="itemCategory"></p>
-      <h1 id="itemTitle">Loading item</h1>
-      <p class="lead-text" id="itemLead"></p>
-    </section>
+        <section class="detail-hero" aria-labelledby="itemTitle">
+        <p class="eyebrow" id="itemCategory"></p>
+        <h1 id="itemTitle">Loading item</h1>
+        <p class="lead-text" id="itemLead"></p>
+        </section>
 
     <!-- Two-column layout: my own CSS Grid with named areas (Week 4), 2fr / 1fr from 768px (Week 5) -->
     <div class="detail-layout">
@@ -61,36 +61,41 @@
 
         <h2>Good to know</h2>
         <div class="accordion">
-          <details class="accordion-item" name="faq">
-            <summary class="accordion-header">Can I customize my order?</summary>
-            <div class="accordion-body">Yes. Ask at the counter for a different milk, less sugar or no ice. Extra syrups and toppings may cost a little more.</div>
-          </details>
-          <details class="accordion-item" name="faq">
-            <summary class="accordion-header">What about allergies?</summary>
-            <div class="accordion-body">Our kitchen handles nuts, dairy, wheat and soy. Tell the staff about any allergy when you order and we will help you choose.</div>
-          </details>
-          <details class="accordion-item" name="faq">
-            <summary class="accordion-header">When are you open?</summary>
-            <div class="accordion-body">Monday to Friday 8 AM to 6 PM, Saturday 10 AM to 4 PM. Closed on Sunday.</div>
-          </details>
+            <details class="accordion-item" name="faq" open>
+                <summary class="accordion-header">
+                Can I customize my order?
+                <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
+                </summary>
+                <div class="accordion-body">Yes. Ask at the counter for a different milk, less sugar or no ice. Extra syrups and toppings may cost a little more.</div>
+            </details>
+            <details class="accordion-item" name="faq">
+                <summary class="accordion-header">
+                What about allergies?
+                <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
+                </summary>
+                <div class="accordion-body">Our kitchen handles nuts, dairy, wheat and soy. Tell the staff about any allergy when you order and we will help you choose.</div>
+            </details>
+            <details class="accordion-item" name="faq">
+                <summary class="accordion-header">
+                When are you open?
+                <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
+                </summary>
+                <div class="accordion-body">Monday to Friday 8 AM to 6 PM, Saturday 10 AM to 4 PM. Closed on Sunday.</div>
+            </details>
         </div>
-      </article>
-
-      <aside class="detail-side" aria-labelledby="specHeading">
-        <h2 id="specHeading">Item details</h2>
-        <!-- Custom Flexbox rows: label on the left, value on the right, filled in by main.js -->
-        <ul class="spec-list">
-          <li>Category <strong id="specCategory"></strong></li>
-          <li>Price <strong id="specPrice"></strong></li>
-          <li>Calories <strong id="specCalories"></strong></li>
-          <li>Prep time <strong id="specPrep"></strong></li>
-          <li>Dietary <strong id="specDietary"></strong></li>
-        </ul>
-        <button type="button" class="btn-solid theme-primary save-btn save-wide" id="detailSaveBtn" data-id="" aria-pressed="false">Save</button>
-      </aside>
-    </div>
-
-  </main>
+            <aside class="detail-side" aria-labelledby="specHeading">
+                <h2 id="specHeading">Item details</h2>
+                <!-- Custom Flexbox rows: label on the left, value on the right, filled in by main.js -->
+                <ul class="spec-list">
+                <li>Category <strong id="specCategory"></strong></li>
+                <li>Price <strong id="specPrice"></strong></li>
+                <li>Calories <strong id="specCalories"></strong></li>
+                <li>Prep time <strong id="specPrep"></strong></li>
+                <li>Dietary <strong id="specDietary"></strong></li>
+                </ul>
+                <button type="button" class="btn-solid theme-primary save-btn save-wide" id="detailSaveBtn" data-id="" aria-pressed="false">Save</button>
+            </aside>
+    </main>
 
     <footer class="container my-5">
       <p>&copy; 2026 Campus Cafe. CCT360 Project 2.</p>
@@ -99,5 +104,6 @@
         <li><a href="mailto:mia.kang@mail.utoronto.ca">Email</a></li>
       </ul>
     </footer>
+
 </body>
 </html>
