@@ -109,3 +109,51 @@ a:focus, button:focus, summary:focus, input:focus, select:focus, textarea:focus{
     color: var(--bs-primary-fg);
     margin-bottom: 8px;
 }
+
+/* Header and navbar: Flexbox */
+.site-header{
+    background-color: var(--card);
+    border-bottom: 1px solid var(--line);
+}
+
+.navbar .container{
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 16px;
+}
+
+.navbar-brand{
+    font-size: 20px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.navbar-tools{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.navbar-tools .btn-subtle{
+    padding: 4px 8px;
+    font-size: 14px;
+}
+
+.saved-pill{
+    margin: 0;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.drawer-title{ margin: 0; font-weight: bold; }
+
+.navbar-nav .nav-link.active{
+    font-weight: bold;
+    color: var(--bs-primary-fg-emphasis);
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 6px;
+    text-decoration-color: var(--bs-primary-base);
+}
