@@ -1,1 +1,81 @@
+:root {
+  /* Colors */
+  --cafe-green-900: #0f2f23;
+  --cafe-green-700: #1d5a43;
+  --cafe-green-300: #8fbfa6;
+  --cafe-green-100: #dcebe3;
+  --cafe-amber-500: #f0b429;
+  --cafe-ink: #16211c;
+  --cafe-ink-soft: #4a5a52;
+  --cafe-paper: #f3f6f4;
+  --cafe-surface: #ffffff;
+  --cafe-line: #cdd9d2;
 
+  /* Spacing, radius */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+
+ /* Type */
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+
+  /* Override Bootstrap 6's primary theme with the cafe green */
+  --bs-primary-base: var(--cafe-green-700);
+  --bs-primary-bg: var(--cafe-green-700);
+  --bs-primary-fg: var(--cafe-green-700);
+  --bs-primary-fg-emphasis: var(--cafe-green-900);
+  --bs-primary-bg-subtle: var(--cafe-green-100);
+  --bs-primary-bg-muted: #c3dccf;
+  --bs-primary-border: var(--cafe-green-300);
+  --bs-primary-focus-ring: color-mix(in oklch, var(--cafe-green-700) 55%, white);
+  --bs-primary-contrast: #ffffff;
+
+/* Page colors used by Bootstrap's body, cards and text */
+  --bs-bg-body: var(--cafe-paper);
+  --bs-fg-body: var(--cafe-ink);
+  --bs-body-font-family: var(--font-body);
+
+  --surface: var(--cafe-surface);
+  --muted-text: var(--cafe-ink-soft);
+  --line: var(--cafe-line);
+  --hero-bg: var(--cafe-green-900);
+}
+
+/* Dark mode: the same tokens with dark values */
+[data-bs-theme="dark"] {
+  --bs-primary-base: #5cc79a;
+  --bs-primary-bg: #5cc79a;
+  --bs-primary-fg: #7fd8b1;
+  --bs-primary-fg-emphasis: #bfeedb;
+  --bs-primary-bg-subtle: #17352a;
+  --bs-primary-bg-muted: #1f4a3a;
+  --bs-primary-border: #2f7a5c;
+  --bs-primary-focus-ring: color-mix(in oklch, #5cc79a 70%, black);
+  --bs-primary-contrast: #07160f;
+
+  --bs-bg-body: #0f1713;
+  --bs-fg-body: #e6efea;
+
+  --surface: #17211c;
+  --muted-text: #a9bab1;
+  --line: #2a3a32;
+  --hero-bg: #0b2219;
+}
+
+/* ---------- Base ---------- */
+body{
+    font-family: Arial, sans-serif;
+    background-color: var(--page);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+h1{ font-size: 32px; line-height: 1.2; margin-bottom: 15px; }
+h2{ font-size: 24px; margin: 40px 0 15px; }
+h3{ font-size: 19px; }
+a{ color: var(--bs-primary-fg); }
