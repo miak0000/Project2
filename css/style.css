@@ -79,3 +79,33 @@ h1{ font-size: 32px; line-height: 1.2; margin-bottom: 15px; }
 h2{ font-size: 24px; margin: 40px 0 15px; }
 h3{ font-size: 19px; }
 a{ color: var(--bs-primary-fg); }
+
+a:focus, button:focus, summary:focus, input:focus, select:focus, textarea:focus{
+    outline: 3px solid var(--bs-primary-focus-ring);
+    outline-offset: 2px;
+}
+
+.skip-link{
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 2000;
+    padding: 8px 16px;
+    background-color: var(--card);
+    border-radius: 8px;
+}
+
+.lead-text{
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 620px;
+}
+
+.eyebrow{
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--bs-primary-fg);
+    margin-bottom: 8px;
+}
