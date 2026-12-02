@@ -75,13 +75,22 @@ body{
     line-height: 1.6;
 }
 
-h1{ font-size: 32px; line-height: 1.2; margin-bottom: 15px; }
-h2{ font-size: 24px; margin: 40px 0 15px; }
-h3{ font-size: 19px; }
+h1{ 
+    font-size: 32px; 
+    line-height: 1.2; 
+    margin-bottom: 15px; 
+}
+h2{ 
+    font-size: 24px; 
+    margin: 40px 0 15px; 
+}
+h3{ 
+    font-size: 19px; 
+}
 
 a{ color: var(--bs-primary-fg); }
 a:focus, button:focus, summary:focus, input:focus, select:focus, textarea:focus{
-    outline: 3px solid var(--bs-primary-focus-ring);
+    outline: 3px, solid, var(--bs-primary-focus-ring);
     outline-offset: 2px;
 }
 
@@ -147,7 +156,10 @@ a:focus, button:focus, summary:focus, input:focus, select:focus, textarea:focus{
     white-space: nowrap;
 }
 
-.drawer-title{ margin: 0; font-weight: bold; }
+.drawer-title{ 
+    margin: 0; 
+    font-weight: bold; 
+}
 
 .navbar-nav .nav-link.active{
     font-weight: bold;
@@ -175,17 +187,25 @@ a:focus, button:focus, summary:focus, input:focus, select:focus, textarea:focus{
         box-shadow: none;
         overflow: visible;
     }
-    #mainMenu::backdrop{ display: none; }
-    #mainMenu .drawer-header{ display: none; }
+    #mainMenu::backdrop{ 
+        display: none; 
+    }
+    #mainMenu .drawer-header{ 
+        display: none; 
+    }
     #mainMenu .drawer-body{
         flex-direction: row;
         align-items: center;
         gap: 16px;
     }
 
-    .navbar-tools .btn-subtle{ padding: 8px 16px; font-size: 16px; }
-    .saved-pill{ font-size: 15px; }
-}
+    .navbar-tools .btn-subtle{ 
+        padding: 8px 16px; 
+        font-size: 16px; 
+    }
+    .saved-pill{ 
+        font-size: 15px; 
+    }
 
 
 /*Hero and carousel*/
@@ -195,8 +215,12 @@ a:focus, button:focus, summary:focus, input:focus, select:focus, textarea:focus{
     padding: 40px 0;
 }
 
-.cafe-hero .eyebrow{ color: var(--amber); }
-.cafe-hero .lead-text{ color: #c9dbd1; }
+.cafe-hero .eyebrow{ 
+    color: var(--amber); 
+}
+.cafe-hero .lead-text{ 
+    color: #c9dbd1; 
+}
 
 /* Dark text on the yellow button*/
 .cafe-hero .btn-solid.theme-warning{
@@ -204,7 +228,9 @@ a:focus, button:focus, summary:focus, input:focus, select:focus, textarea:focus{
     color: #1b1500;
 }
 
-.hero-slide{ padding-bottom: 16px; }
+.hero-slide{ 
+    padding-bottom: 16px; 
+}
 
 .slide-title{
     font-size: 32px;
@@ -230,8 +256,14 @@ a:focus, button:focus, summary:focus, input:focus, select:focus, textarea:focus{
     color: #dfeae4;
 }
 
-.open-status.is-open{ border-color: var(--amber); color: var(--amber); }
-.open-status:empty{ display: none; }
+.open-status.is-open{ 
+    border-color: var(--amber); 
+    color: var(--amber); 
+}
+
+.open-status:empty{ 
+    display: none; 
+}
 
 .hero-controls{
     display: flex;
@@ -246,4 +278,41 @@ a:focus, button:focus, summary:focus, input:focus, select:focus, textarea:focus{
     color: #f1f7f3;
     background-color: transparent;
     border: 1px solid #5d7d6e;
+}
+
+/* Menu: filter bar and cards */
+.menu-section{ padding-bottom: 40px; }
+
+/* Filter bar: Flexbox, wraps on small screens */
+.filter-bar{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px 24px;
+}
+
+.search-field{ 
+    flex: 1 1 280px; 
+    max-width: 450px; 
+}
+
+.filter-group{ 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 8px; 
+}
+
+/* Provided */
+.is-saved{
+    outline: 3px solid var(--bs-primary-border);
+}
+.filter-btn.is-active{
+    outline: 3px solid var(--bs-primary-border);
+    background-color: var(--bs-primary-bg-subtle);
+    color: var(--bs-primary-fg-emphasis);
+}
+
+.result-count{ 
+    margin: 16px 0; 
+    color: var(--muted); 
 }
