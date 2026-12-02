@@ -157,3 +157,93 @@ a:focus, button:focus, summary:focus, input:focus, select:focus, textarea:focus{
     text-underline-offset: 6px;
     text-decoration-color: var(--bs-primary-base);
 }
+
+/* Menu: a drawer on phones (Bootstrap). From 576px up the links show inline in the bar. Turning the drawer on/off is done with JavaScript. These rules turn the Bootstrap drawer styles off on wider screens. */
+@media(min-width:576px){
+    #mainMenu.drawer{
+        position: static;
+        display: flex;
+        visibility: visible;
+        transform: none;
+        width: auto;
+        max-width: none;
+        height: auto;
+        max-height: none;
+        margin-left: auto;
+        background-color: transparent;
+        border: 0;
+        box-shadow: none;
+        overflow: visible;
+    }
+    #mainMenu::backdrop{ display: none; }
+    #mainMenu .drawer-header{ display: none; }
+    #mainMenu .drawer-body{
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .navbar-tools .btn-subtle{ padding: 8px 16px; font-size: 16px; }
+    .saved-pill{ font-size: 15px; }
+}
+
+
+/* ---------- Hero and carousel ---------- */
+.cafe-hero{
+    background-color: var(--hero);
+    color: #f1f7f3;
+    padding: 40px 0;
+}
+
+.cafe-hero .eyebrow{ color: var(--amber); }
+.cafe-hero .lead-text{ color: #c9dbd1; }
+
+/* Dark text on the yellow button so it stays easy to read in both themes */
+.cafe-hero .btn-solid.theme-warning{
+    --bs-theme-contrast: #1b1500;
+    color: #1b1500;
+}
+
+.hero-slide{ padding-bottom: 16px; }
+
+.slide-title{
+    font-size: 32px;
+    font-weight: bold;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.hero-actions{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.open-status{
+    margin: 0;
+    padding: 4px 12px;
+    border: 1px solid #5d7d6e;
+    border-radius: 999px;
+    font-size: 15px;
+    color: #dfeae4;
+}
+
+.open-status.is-open{ border-color: var(--amber); color: var(--amber); }
+.open-status:empty{ display: none; }
+
+.hero-controls{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 16px;
+    color: #f1f7f3;
+    --bs-carousel-indicator-bg: #f1f7f3;
+}
+
+.hero-controls .btn-icon{
+    color: #f1f7f3;
+    background-color: transparent;
+    border: 1px solid #5d7d6e;
+}
