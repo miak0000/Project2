@@ -316,3 +316,21 @@ a:focus, button:focus, summary:focus, input:focus, select:focus, textarea:focus{
     margin: 16px 0; 
     color: var(--muted); 
 }
+
+/* Card: Flexbox column, buttons pushed to the bottom with margin-top: auto */
+.menu-card{ 
+    background-color: var(--card); 
+    overflow: hidden; 
+}
+
+.menu-card .card-img-top{ 
+    width: 100%; 
+    height: auto; 
+}
+
+.card-meta{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
