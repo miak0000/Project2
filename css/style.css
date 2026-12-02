@@ -78,8 +78,8 @@ body{
 h1{ font-size: 32px; line-height: 1.2; margin-bottom: 15px; }
 h2{ font-size: 24px; margin: 40px 0 15px; }
 h3{ font-size: 19px; }
-a{ color: var(--bs-primary-fg); }
 
+a{ color: var(--bs-primary-fg); }
 a:focus, button:focus, summary:focus, input:focus, select:focus, textarea:focus{
     outline: 3px solid var(--bs-primary-focus-ring);
     outline-offset: 2px;
@@ -188,7 +188,7 @@ a:focus, button:focus, summary:focus, input:focus, select:focus, textarea:focus{
 }
 
 
-/* ---------- Hero and carousel ---------- */
+/*Hero and carousel*/
 .cafe-hero{
     background-color: var(--hero);
     color: #f1f7f3;
@@ -198,7 +198,7 @@ a:focus, button:focus, summary:focus, input:focus, select:focus, textarea:focus{
 .cafe-hero .eyebrow{ color: var(--amber); }
 .cafe-hero .lead-text{ color: #c9dbd1; }
 
-/* Dark text on the yellow button so it stays easy to read in both themes */
+/* Dark text on the yellow button*/
 .cafe-hero .btn-solid.theme-warning{
     --bs-theme-contrast: #1b1500;
     color: #1b1500;
