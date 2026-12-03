@@ -9,7 +9,7 @@ const items = [
     title: "Oat Milk Latte",
     category: "Drinks",
     description: "Double espresso with steamed oat milk and a light foam.",
-    Image: "Images/oat-milk-latte.jpg",
+    image: "Images/oat-milk-latte.jpg",
     price: 4.75,
     calories: 190,
     prepMinutes: 4,
