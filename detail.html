@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UTM Cafe-Detail</title>
+    <link rel="icon" href="images/favicon.png" type="image/svg+xml">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
     <script type="module" src="js/bootstrap.bundle.min.js"></script>
@@ -12,29 +13,34 @@
     <script src="js/contact.js" defer></script>
 </head>
 <body>
+ <!-- 1. NAVBAR: brand, 3 links (drawer on phones), Dark mode, Saved -->
     <header class="site header">
         <nav class="navbar sm:navbar-expand" aria-label="Main">
             <div class="container">
                 <a class="navbar-brand" href="index.html">UTM Cafe</a>
-                <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon" aria-hidden="true"></span>
-                </button>
+                
                 <dialog class="drawer drawer-end" id="mainMenu" aria-labelledby="mainMenuTitle">
-                        <div class="drawer-header">
-                            <h5 class="drawer-title" id="mainMenuTitle">Menu</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
-                        </div>
+                    <div class="drawer-header">
+                        <p class="drawer-title" id="mainMenuTitle">Menu</p>
+                        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
+                    </div>
                     <div class="drawer-body">
-                        <div class="nav nav-pills navbar-nav">
+                        <div class="nav navbar-nav">
                             <a class="nav-link active" aria-current="page" href="index.html">Menu</a>
                             <a class="nav-link" href="detail.html">Featured item</a>
                             <a class="nav-link" href="contact.html">Contact</a>
                         </div>
-                        <button type="button" id="themeBtn" class="btn-subtle theme-secondary" aria-pressed="false">Dark mode</button>
-                        <p id="count" role="status" aria-live="polite"></p>
-                        <p>Saved: <span id="savedCount">0</span></p>
-                    </div>
+                     </div>
                 </dialog>
+
+                <div class="navbar-tools">
+                    <button type="button" id="themeBtn" class="btn-subtle theme-secondary" aria-pressed="false">Dark mode</button>
+                    <p class="saved-pill">Saved: <span class="badge theme-primary" id="savedCount" aria-live="polite">0</span></p>
+                    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="Open menu">
+                        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+                    </button>
+                </div>
+
             </div>
         </nav>
     </header>
@@ -46,55 +52,56 @@
             <p class="lead-text" id="itemLead"></p>
         </section>
 
-    <!-- Two-column layout: my own CSS Grid with named areas (Week 4), 2fr / 1fr from 768px (Week 5) -->
-    <div class="detail-layout">
-      <article class="detail-overview" aria-label="Item overview">
-        <img class="detail-image" id="itemImage" src="images/favicon.png" alt="" width="800" height="520">
+    <!-- Bootstrap grid: main content md:col-8, sidebar md:col-4 -->
+    <div class="row g-4">
+        <article class="md:col-8" aria-label="Item overview">
+            <img class="detail-image" id="itemImage" src="images/favicon.png" alt="" width="800" height="520">
 
-        <h2>Overview</h2>
-        <p>Our house espresso is pulled as a double shot and topped with oat milk steamed until silky.</p>
-        <p id="note">The oat milk keeps the drink naturally sweet, so it works well without any added sugar. Ask for it iced on warm days, or add a pump of vanilla or caramel syrup for a small extra charge.</p>
-        <button type="button" id="noteBtn" class="btn-subtle theme-secondary" aria-controls="note" aria-expanded="true">Hide note</button>
+            <h2>Overview</h2>
+            <p class="clamp-text is-clamped" id="itemDetails"></p>
+            <button type="button" class="btn-subtle theme-secondary" id="readMoreBtn" aria-expanded="false" aria-controls="itemDetails">Read more</button>
 
-        <h2>Key points</h2>
-        <ul class="key-points" id="itemHighlights"></ul>
+            <h2>Key points</h2>
+            <ul class="key-points" id="itemHighlights"></ul>
 
-        <h2>Good to know</h2>
-        <div class="accordion">
-            <details class="accordion-item" name="faq" open>
-                <summary class="accordion-header">
-                Can I customize my order?
-                <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
-                </summary>
-                <div class="accordion-body">Yes. Ask at the counter for a different milk, less sugar or no ice. Extra syrups and toppings may cost a little more.</div>
-            </details>
-            <details class="accordion-item" name="faq">
-                <summary class="accordion-header">
-                What about allergies?
-                <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
-                </summary>
-                <div class="accordion-body">Our kitchen handles nuts, dairy, wheat and soy. Tell the staff about any allergy when you order and we will help you choose.</div>
-            </details>
-            <details class="accordion-item" name="faq">
-                <summary class="accordion-header">
-                When are you open?
-                <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
-                </summary>
-                <div class="accordion-body">Monday to Friday 8 AM to 6 PM, Saturday 10 AM to 4 PM. Closed on Sunday.</div>
-            </details>
-        </div>
-            <aside class="detail-side" aria-labelledby="specHeading">
+            <h2>Good to know</h2>
+            <div class="accordion">
+                <details class="accordion-item" name="faq" open>
+                    <summary class="accordion-header">
+                    Can I customize my order?
+                    <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
+                    </summary>
+                    <div class="accordion-body">Yes. Ask at the counter for a different milk, less sugar or no ice. Extra syrups and toppings may cost a little more.</div>
+                </details>
+                <details class="accordion-item" name="faq">
+                    <summary class="accordion-header">
+                    What about allergies?
+                    <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
+                    </summary>
+                    <div class="accordion-body">Our kitchen handles nuts, dairy, wheat and soy. Tell the staff about any allergy when you order and we will help you choose.</div>
+                </details>
+                <details class="accordion-item" name="faq">
+                    <summary class="accordion-header">
+                    When are you open?
+                    <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m2 5 6 6 6-6"/></svg>
+                    </summary>
+                    <div class="accordion-body">Monday to Friday 8 AM to 6 PM, Saturday 10 AM to 4 PM. Closed on Sunday.</div>
+                </details>
+            </div>
+        </article>
+            <aside class="md:col-4" aria-labelledby="specHeading">
                 <h2 id="specHeading">Item details</h2>
-                <!-- Custom Flexbox rows: label on the left, value on the right, filled in by main.js -->
+                <!-- Custom CSS Grid block: metadata list, label left and value right, filled in by main.js -->
                 <ul class="spec-list">
-                <li>Category <strong id="specCategory"></strong></li>
-                <li>Price <strong id="specPrice"></strong></li>
-                <li>Calories <strong id="specCalories"></strong></li>
-                <li>Prep time <strong id="specPrep"></strong></li>
-                <li>Dietary <strong id="specDietary"></strong></li>
+                    <li>Category <strong id="specCategory"></strong></li>
+                    <li>Price <strong id="specPrice"></strong></li>
+                    <li>Calories <strong id="specCalories"></strong></li>
+                    <li>Prep time <strong id="specPrep"></strong></li>
+                    <li>Dietary <strong id="specDietary"></strong></li>
                 </ul>
                 <button type="button" class="btn-solid theme-primary save-btn save-wide" id="detailSaveBtn" data-id="" aria-pressed="false">Save</button>
             </aside>
+        </div>
     </main>
 
     <footer class="container my-5">

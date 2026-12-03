@@ -46,6 +46,16 @@
   --hero-bg: var(--cafe-green-900);
 }
 
+/* Short names used in the rules below */
+  --page: var(--cafe-paper);
+  --card: var(--cafe-surface);
+  --text: var(--cafe-ink);
+  --muted: var(--cafe-ink-soft);
+  --amber: var(--cafe-amber-500);
+  --hero: var(--cafe-green-900);
+}
+
+
 /* Dark mode: the same tokens with dark values */
 [data-bs-theme="dark"] {
   --bs-primary-base: #5cc79a;
@@ -68,6 +78,10 @@
 }
 
 /* ---------- Base ---------- */
+* {
+    box-sizing: border-box;
+}
+
 body{
     font-family: Arial, sans-serif;
     background-color: var(--page);
@@ -228,8 +242,10 @@ a:focus, button:focus, summary:focus, input:focus, select:focus, textarea:focus{
     color: #1b1500;
 }
 
+/* Solid background so the text of two slides never shows through each other while they fade */
 .hero-slide{ 
     padding-bottom: 16px; 
+    background-color: var(--hero);
 }
 
 .slide-title{
@@ -335,6 +351,47 @@ a:focus, button:focus, summary:focus, input:focus, select:focus, textarea:focus{
     gap: 8px;
 }
 
+
+.card-price{ font-weight: bold; }
+
+.card-body > p{ margin: 0; color: var(--muted); }
+
+.card-actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    margin-top: auto;
+    padding-top: var(--space-1);
+}
+
+.no-results{
+    padding: var(--space-3);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius-md);
+    width: 100%;
+}
+
+/* Detail page */
+/* Only top and bottom padding, so the .container keeps its left and right padding */
+.detail-main{ padding-top: var(--space-3); padding-bottom: var(--space-4); }
+.back-link{ margin-bottom: var(--space-2); }
+.detail-hero{ margin-bottom: var(--space-3); }
+
+.detail-image{
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--line);
+}
+
+
+/* About 3 lines of text until the visitor clicks Read more */
+.clamp-text{ max-width: 650px; margin-bottom: var(--space-2); }
+.clamp-text.is-clamped{ max-height: 4.8em; overflow: hidden; }
+
+.key-points{ padding-left: 20px; }
+.key-points li{ margin-bottom: 4px; }
 
 /* Metadata list in the sidebar: each row is a two-column Grid */
 .spec-list{

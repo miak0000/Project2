@@ -4,80 +4,105 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UTM Cafe</title>
+    <link rel="icon" href="images/favicon.png" type="image/svg+xml">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
     <script type="module" src="js/bootstrap.bundle.min.js"></script>
     <script src="js/data.js" defer></script>
     <script src="js/main.js" defer></script>
-    <script src="js/contact.js" defer></script>
 </head>
 <body>
+ <!-- 1. NAVBAR: brand, 3 links (drawer on phones), Dark mode, Saved -->
     <header class="site header">
         <nav class="navbar sm:navbar-expand" aria-label="Main">
             <div class="container">
                 <a class="navbar-brand" href="index.html">UTM Cafe</a>
-                <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon" aria-hidden="true"></span>
-                </button>
+                
                 <dialog class="drawer drawer-end" id="mainMenu" aria-labelledby="mainMenuTitle">
-                        <div class="drawer-header">
-                            <h5 class="drawer-title" id="mainMenuTitle">Menu</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
-                        </div>
+                    <div class="drawer-header">
+                        <p class="drawer-title" id="mainMenuTitle">Menu</p>
+                        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
+                    </div>
                     <div class="drawer-body">
-                        <div class="nav nav-pills navbar-nav">
+                        <div class="nav navbar-nav">
                             <a class="nav-link active" aria-current="page" href="index.html">Menu</a>
                             <a class="nav-link" href="detail.html">Featured item</a>
                             <a class="nav-link" href="contact.html">Contact</a>
                         </div>
-                        <button type="button" id="themeBtn" class="btn-subtle theme-secondary" aria-pressed="false">Dark mode</button>
-                        <p id="count" role="status" aria-live="polite"></p>
-                        <p>Saved: <span id="savedCount">0</span></p>
-                    </div>
+                     </div>
                 </dialog>
+
+                <div class="navbar-tools">
+                    <button type="button" id="themeBtn" class="btn-subtle theme-secondary" aria-pressed="false">Dark mode</button>
+                    <p class="saved-pill">Saved: <span class="badge theme-primary" id="savedCount" aria-live="polite">0</span></p>
+                    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="Open menu">
+                        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+                    </button>
+                </div>
+
             </div>
         </nav>
     </header>
 
-    <main>
-        <section class="cafe-hero">
+    <main id="main">
+     <!-- 2. HERO / CAROUSEL (Bootstrap) -->
+        <section class="cafe-hero" aria-label="Featured">
             <div class="container">
-                    <p class="eyebrow">Student cafe</p>
-                    <h1 id="pageTitle">Fresh coffee between classes</h1>
-                    <p class="lead-text">Drinks, snacks and hot meals made every day for students. Save your favourites and plan your order before you reach the counter.</p>
-                <div class="hero-actions">
-                    <a class="btn-solid theme-warning" href="#menu">Browse the menu</a>
-                    <p class="open-status" id="openStatus" role="status"></p>
-                </div>
+                <div id="carouselExampleFade" class="carousel carousel-fade">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active hero-slide">
+                            <p class="eyebrow">Student cafe</p>
+                            <h1 id="pageTitle">Fresh coffee between classes</h1>
+                            <p class="lead-text">Drinks, snacks and hot meals made every day for students. Save your favourites and plan your order before you reach the counter.</p>
+                            <div class="hero-actions">
+                                <a class="btn-solid theme-warning" href="#menu">Browse the menu</a>
+                                <p class="open-status" id="openStatus" role="status"></p>
+                            </div>
+                        </div>
+                        <div class="carousel-item hero-slide">
+                            <p class="eyebrow">Drinks</p>
+                            <p class="slide-title">Hot, iced and everything in between</p>
+                            <p class="lead-text">Lattes, chai and cold brew, made fresh at the counter.</p>
+                        </div>
+                        <div class="carousel-item hero-slide">
+                            <p class="eyebrow">Meals</p>
+                            <p class="slide-title">Real food on a student budget</p>
+                            <p class="lead-text">Bowls, wraps and snacks you can grab before your next lecture.</p>
+                        </div>
+                    </div>
+                   <div class="hero-controls">
+                        <button type="button" class="btn-icon" data-bs-target="#heroCarousel" data-bs-slide="prev" aria-label="Previous slide"><span class="carousel-icon-prev" aria-hidden="true"></span></button>
+                        <div class="carousel-indicators">
+                            <button type="button" class="active" aria-current="true" data-bs-target="#heroCarousel" data-bs-slide-to="0" aria-label="Slide 1"></button>
+                            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                        </div>
+                        <button type="button" class="btn-icon" data-bs-target="#heroCarousel" data-bs-slide="next" aria-label="Next slide"><span class="carousel-icon-next" aria-hidden="true"></span></button>
+                    </div> 
+                </div>     
             </div>
         </section>
 
-        <section class="container" aria-label="Menu at a glance">
-        <dl class="stats-strip">
-            <div class="stat"><dt>Menu items</dt><dd id="statItems">0</dd></div>
-            <div class="stat"><dt>Categories</dt><dd id="statCategories">0</dd></div>
-            <div class="stat"><dt>Prices from</dt><dd id="statFrom">$0</dd></div>
-        </dl>
-        </section>
-        
-        <section class="container menu-section" id="menu">
-                <h2 class="menuHeading">Today's menu</h2>
-            <div class="search-field">
-                <label for="searchBox" class="form-label">Search the menu</label>
-                <input type="search" id="searchBox" class="form-control" placeholder="Type to search">
-            </div>
-            <div class="d-flex gap-2 mb-3" id="filters">
-                <button type="button" class="btn-solid theme-primary filter-btn is-active" data-category="All" aria-pressed="true">All</button>
-                <button type="button" class="btn-solid theme-primary filter-btn" data-category="Drinks" aria-pressed="false">Drinks</button>
-                <button type="button" class="btn-solid theme-primary filter-btn" data-category="Snacks" aria-pressed="false">Snacks</button>
-                <button type="button" class="btn-solid theme-primary filter-btn" data-category="Meals" aria-pressed="false">Meals</button>
+        <section class="container menu-section" id="menu" aria-labelledby="menuHeading">
+        <h2 class="menuHeading">Today's menu</h2>
+         <!-- 3. FILTER BAR: search + category buttons, then the live count -->
+            <div class="filter-bar">
+                <div class="search-field">
+                    <label for="searchBox" class="form-label">Search the menu</label>
+                    <input type="search" id="searchBox" class="form-control" placeholder="Type to search">
+                </div>
+                <div class="filter-group" id="filters" role="group" aria-label="Filter by category">
+                    <button type="button" class="btn-solid theme-primary filter-btn is-active" data-category="All" aria-pressed="true">All</button>
+                    <button type="button" class="btn-solid theme-primary filter-btn" data-category="Drinks" aria-pressed="false">Drinks</button>
+                    <button type="button" class="btn-solid theme-primary filter-btn" data-category="Snacks" aria-pressed="false">Snacks</button>
+                    <button type="button" class="btn-solid theme-primary filter-btn" data-category="Meals" aria-pressed="false">Meals</button>
+                </div>
             </div>
 
             <p id="count" role="status" aria-live="polite"></p>
-            <p>Saved: <span id="savedCount">0</span></p>
 
             <!-- JavaScript draws the cards here. Leave this container empty. -->
-            <div class="row g-4" id="cardGrid"></div>
+            <div class="row g-4" id="tourList"></div>
         </section>
     </main>
 

@@ -4,45 +4,52 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UTM Cafe-Contact Us</title>
+    <link rel="icon" href="images/favicon.png" type="image/svg+xml">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
     <script type="module" src="js/bootstrap.bundle.min.js"></script>
     <script src="js/data.js" defer></script>
     <script src="js/main.js" defer></script>
     <script src="js/contact.js" defer></script>
-
 </head>
 <body>
-  <header class="site header">
+<body>
+ <!-- 1. NAVBAR: brand, 3 links (drawer on phones), Dark mode, Saved -->
+    <header class="site header">
         <nav class="navbar sm:navbar-expand" aria-label="Main">
             <div class="container">
                 <a class="navbar-brand" href="index.html">UTM Cafe</a>
-                <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon" aria-hidden="true"></span>
-                </button>
+                
                 <dialog class="drawer drawer-end" id="mainMenu" aria-labelledby="mainMenuTitle">
-                        <div class="drawer-header">
-                            <h5 class="drawer-title" id="mainMenuTitle">Menu</h5>
-                            <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
-                        </div>
+                    <div class="drawer-header">
+                        <p class="drawer-title" id="mainMenuTitle">Menu</p>
+                        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close menu"></button>
+                    </div>
                     <div class="drawer-body">
-                        <div class="nav nav-pills navbar-nav">
+                        <div class="nav navbar-nav">
                             <a class="nav-link active" aria-current="page" href="index.html">Menu</a>
                             <a class="nav-link" href="detail.html">Featured item</a>
                             <a class="nav-link" href="contact.html">Contact</a>
                         </div>
-                        <button type="button" id="themeBtn" class="btn-subtle theme-secondary" aria-pressed="false">Dark mode</button>
-                        <p id="count" role="status" aria-live="polite"></p>
-                        <p>Saved: <span id="savedCount">0</span></p>
-                    </div>
+                     </div>
                 </dialog>
+
+                <div class="navbar-tools">
+                    <button type="button" id="themeBtn" class="btn-subtle theme-secondary" aria-pressed="false">Dark mode</button>
+                    <p class="saved-pill">Saved: <span class="badge theme-primary" id="savedCount" aria-live="polite">0</span></p>
+                    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="Open menu">
+                        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+                    </button>
+                </div>
+
             </div>
         </nav>
     </header>
 
-  <main class="container">
+  <main id="container" class="container contact-main">
     <h1 id="pageTitle">Contact us</h1>
     <p class="lead-text">Questions about the menu, allergies or catering? Send us a message and we will reply by email.</p>
+
       <form id="contactForm" class="contact-form" novalidate>
           <div class="row g-3">
             <div class="md:col-6 form-field">
@@ -73,6 +80,7 @@
               <option value="feedback">Feedback</option>
             </select>
               <div id="topicFeedback" class="invalid-feedback"></div>
+          </div>
 
           <div class="form-field">
             <label for="message" class="form-label">Message</label>
@@ -92,18 +100,16 @@
 
     <!-- JavaScript shows the confirmation message here -->
     <div id="confirmBox" class="confirm-box d-none" role="status" tabindex="-1"></div>
-
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-          <p>&copy; 2026 UTM Cafe. CCT360 Project 2.</p>
-          <ul class="footer-links">
-              <li><a href="https://github.com/YOUR-USERNAME/YOUR-REPO">GitHub</a></li>
-              <li><a href="mailto:mia.kang@mail.utoronto.ca">Email</a></li>
-          </ul>
+        <p>&copy; 2026 UTM Cafe. CCT360 Project 2.</p>
+        <ul class="footer-links">
+            <li><a href="https://github.com/YOUR-USERNAME/YOUR-REPO">GitHub</a></li>
+            <li><a href="mailto:mia.kang@mail.utoronto.ca">Email</a></li>
+        </ul>
     </div>
   </footer>
-
 </body>
 </html>

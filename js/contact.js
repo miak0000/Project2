@@ -77,3 +77,10 @@ form.addEventListener("input", event => {
     checkField(event.target);
   }
 });
+
+// - Live character counter under the message box (input event).
+const messageBox = document.querySelector("#message");
+const messageCount = document.querySelector("#messageCount");
+messageBox.addEventListener("input", () => {
+  messageCount.textContent = `${messageBox.value.length} / 500 characters`;
+});
