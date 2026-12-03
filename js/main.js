@@ -1,44 +1,24 @@
-// UTM Cafe page (index.html). Test after each step.
-// If you use an AI tool, describe how you used it in a comment here.
-
-// make the page remember Saving things in the browser (localStorage), so Dark mode and Saved survive a refresh //
-function loadValue(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw === null ? fallback : JSON.parse(raw);
-  } catch (error) {
-    return fallback;
-  }
-}
-
-function saveValue(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch (error) {
-    // nothing to do: the page just will not remember it
-  }
-}
-
-// PART B: DARK MODE (all pages)
-// - Dark mode button (#themeBtn): switch data-bs-theme on <html>
-//   between "light" and "dark", change its text, and update aria-pressed.
 const themeBtn = document.querySelector("#themeBtn");
-themeBtn.addEventListener("click", () => {
-  const root = document.documentElement;
-  const goDark = root.getAttribute("data-bs-theme") !== "dark";
-  root.setAttribute("data-bs-theme", goDark ? "dark" : "light");
-  themeBtn.textContent = goDark ? "Light mode" : "Dark mode";
-  themeBtn.setAttribute("aria-pressed", goDark);
-});
-
-// PART C: CARDS FROM THE ARRAY
-// - priceLabel(price): "Free" if 0, "Under $5" if less than 5, else "$" + price.
-const savedStored = loadValue("cafeSaved", []);
-const savedIds = (Array.isArray(savedStored) ? savedStored : []).filter(id => items.some(item => item.id === id));
 const savedCount = document.querySelector("#savedCount");
-savedCount.textContent = savedIds.length;
-const tourList = document.querySelector("#tourList");
 
+// index.html only
+const tourList = document.querySelector("#tourList");
+const count = document.querySelector("#count");
+const searchBox = document.querySelector("#searchBox");
+const openStatus = document.querySelector("#openStatus");
+
+// detail.html only
+const itemTitle = document.querySelector("#itemTitle");
+const moreDetails = document.querySelector("#moreDetails");
+const readMoreBtn = document.querySelector("#readMoreBtn");
+const detailSaveBtn = document.querySelector("#detailSaveBtn");
+
+// State
+const savedIds = [];
+let activeCategory = "All";
+let query = "";
+
+// Turn a price into a short label for the cards.
 function priceLabel(price) {
   if (price === 0) {
     return "Free";
@@ -47,11 +27,71 @@ function priceLabel(price) {
   }
   return "$" + price;
 }
-// - cardHTML(item): returns the HTML for one card
-// Build the HTML for one card.
-//   (col-12 md:col-6 lg:col-4, card h-100, card-body).
-//   It shows title, category, priceLabel(price) and a Save button with
-//   class "save-btn", a data-id, and aria-pressed="false".
+
+// Save or unsave one item: update the button, savedIds and the navbar count.
+function toggleSaved(btn, id) {
+  const isSaved = btn.classList.toggle("is-saved");
+  btn.textContent = isSaved ? "Saved" : "Save";
+  btn.setAttribute("aria-pressed", isSaved);
+  if (isSaved) {
+    savedIds.push(id);
+  } else {
+    savedIds.splice(savedIds.indexOf(id), 1);
+  }
+  savedCount.textContent = savedIds.length;
+}
+// Show "Open now" or "Closed" in the hero, worked out from the current time.
+// Hours: Monday to Friday 8 AM to 6 PM, Saturday 10 AM to 4 PM, Sunday closed.
+function showOpenStatus() {
+  const now = new Date();
+  const day = now.getDay();     // 0 is Sunday, 6 is Saturday
+  const hour = now.getHours();  // 0 to 23
+  let openHour = 8;
+  let closeHour = 18;
+  if (day === 6) {
+    openHour = 10;
+    closeHour = 16;
+  }
+
+  let isOpen = false;
+  let text = "";
+  if (day === 0) {
+    text = "Closed today, opens Monday at 8 AM";
+  } else if (hour < openHour) {
+    text = `Closed, opens today at ${openHour} AM`;
+  } else if (hour < closeHour) {
+    isOpen = true;
+    text = `Open now, until ${closeHour - 12} PM`;
+  } else if (day === 5) {
+    text = "Closed, opens tomorrow at 10 AM";
+  } else if (day === 6) {
+    text = "Closed, opens Monday at 8 AM";
+  } else {
+    text = "Closed, opens tomorrow at 8 AM";
+  }
+
+  openStatus.textContent = text;
+  openStatus.classList.toggle("is-open", isOpen);
+}
+
+// Fill the stats strip: number of items, number of categories, lowest price.
+function showStats() {
+  const categories = [];
+  let lowest = items[0].price;
+  for (const item of items) {
+    if (!categories.includes(item.category)) {
+      categories.push(item.category);
+    }
+    if (item.price < lowest) {
+      lowest = item.price;
+    }
+  }
+  document.querySelector("#statItems").textContent = items.length;
+  document.querySelector("#statCategories").textContent = categories.length;
+  document.querySelector("#statFrom").textContent = "$" + lowest;
+}
+
+// Build the HTML for one card (only our own data goes into innerHTML).
 function cardHTML(item) {
   const isSaved = savedIds.includes(item.id);
   return `
@@ -72,33 +112,21 @@ function cardHTML(item) {
     </div>`;
 }
 
-// Only the index page has #tourList, so everything that uses it goes inside this if.
-if (tourList) {
-  // - Draw the cards into #tourList with map and join.
-  tourList.innerHTML = items.map(cardHTML).join("");
-  // - Save buttons toggle is-saved, the text Save / Saved and aria-pressed.
-  //   #savedCount always shows how many items are saved.
-  tourList.addEventListener("click", event => {
-    const btn = event.target.closest(".save-btn");
-    if (!btn) return;
-    const id = Number(btn.dataset.id);
-    const isSaved = btn.classList.toggle("is-saved");
-    btn.textContent = isSaved ? "Saved" : "Save";
-    btn.setAttribute("aria-pressed", isSaved);
-    if (isSaved) {
-      savedIds.push(id);
-    } else {
-      savedIds.splice(savedIds.indexOf(id), 1);
+// Put one item into the Details dialog. Bootstrap opens the dialog by itself
+// because the Details button has data-bs-toggle="dialog".
+function fillDialog(id) {
+  for (const item of items) {
+    if (item.id === id) {
+      document.querySelector("#dialogTitle").textContent = item.title;
+      document.querySelector("#dialogMeta").textContent =
+        `${item.category} · $${item.price} · ${item.calories} kcal · ${item.dietary}`;
+      document.querySelector("#dialogText").textContent = `${item.details} ${item.moreDetails}`;
+      const dialogImage = document.querySelector("#dialogImage");
+      dialogImage.src = item.image;
+      dialogImage.alt = item.title;
     }
-    saveValue("cafeSaved", savedIds);
-    savedCount.textContent = savedIds.length;
-  });
-
-// PART D: FILTER AND SEARCH
-// - Two state variables: activeCategory and query.
-let activeCategory = "All";
-let query = "";
-const count = document.querySelector("#count");
+  }
+}
 
 // - One update() function: filter the items, draw them, update #count.
 function renderItems(list) {
@@ -110,6 +138,7 @@ function renderItems(list) {
     count.textContent = `Showing ${list.length} of ${items.length} items`;
   }
 
+// Keep the items that match the category and the search text, then draw them.
 function update() {
     const shown = items.filter(item =>
       (activeCategory === "All" || item.category === activeCategory) &&
@@ -118,7 +147,59 @@ function update() {
     renderItems(shown);
   }
 
-// - Category buttons (.filter-btn) set activeCategory, move is-active and aria-pressed.
+// Fill detail.html with the featured item (the first item in data.js).
+function showFeatured() {
+  const item = items[0];
+  itemTitle.textContent = item.title;
+  document.querySelector("#itemCategory").textContent = `Featured · ${item.category}`;
+  document.querySelector("#itemLead").textContent = item.description;
+  document.querySelector("#itemDetails").textContent = item.details;
+  moreDetails.textContent = item.moreDetails;
+
+  const itemImage = document.querySelector("#itemImage");
+  itemImage.src = item.image;
+  itemImage.alt = item.title;
+
+  document.querySelector("#itemHighlights").innerHTML =
+    item.highlights.map(text => `<li>${text}</li>`).join("");
+
+  document.querySelector("#specCategory").textContent = item.category;
+  document.querySelector("#specPrice").textContent = "$" + item.price;
+  document.querySelector("#specCalories").textContent = `${item.calories} kcal`;
+  document.querySelector("#specPrep").textContent = `${item.prepMinutes} min`;
+  document.querySelector("#specDietary").textContent = item.dietary;
+}
+
+
+// FEATURE 1: DARK MODE (all pages). Switch data-bs-theme on <html>.
+themeBtn.addEventListener("click", () => {
+  const root = document.documentElement;
+  const goDark = root.getAttribute("data-bs-theme") !== "dark";
+  root.setAttribute("data-bs-theme", goDark ? "dark" : "light");
+  themeBtn.textContent = goDark ? "Light mode" : "Dark mode";
+  themeBtn.setAttribute("aria-pressed", goDark);
+});
+
+// INDEX PAGE
+if (tourList) {
+  // FEATURE 3: open / closed status
+  showOpenStatus();
+  showStats();
+
+  // FEATURE 2: SAVED COUNTER. One listener on the container handles every
+  // Save and Details button, even after the filter draws the cards again.
+  tourList.addEventListener("click", event => {
+    const saveBtn = event.target.closest(".save-btn");
+    if (saveBtn) {
+      toggleSaved(saveBtn, Number(saveBtn.dataset.id));
+    }
+    const detailsBtn = event.target.closest(".details-btn");
+    if (detailsBtn) {
+      fillDialog(Number(detailsBtn.dataset.id));
+    }
+  });
+
+  // Category buttons: set activeCategory, move is-active and aria-pressed.
   document.querySelectorAll(".filter-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       activeCategory = btn.dataset.category;
@@ -131,79 +212,30 @@ function update() {
     });
   });
 
-  // - #searchBox (input event) sets query. Ignore capital letters.
-  const searchBox = document.querySelector("#searchBox");
+  // Search box: the input event fires on every key, so results update live.
   searchBox.addEventListener("input", event => {
-    query = event.target.value.trim().toLowerCase();
+    query = event.target.value.toLowerCase();
     update();
   });
 
-  // - #count shows "Showing 3 of 8 items". If nothing matches, show a message.
   update();
 }
 
-// DETAIL PAGE (detail.html): one item chosen by ?id= in the address
-const itemTitle = document.querySelector("#itemTitle");
-
+// DETAIL PAGE
 if (itemTitle) {
-  // detail.html?id=3 -> "3". With no id in the address, show the first item.
-  const idText = new URLSearchParams(window.location.search).get("id");
-  const item = idText === null ? items[0] : items.find(entry => entry.id === Number(idText));
+  showFeatured();
 
-  if (item) {
-    document.title = `${item.title} | UTM Cafe`;
-    document.querySelector("#itemCategory").textContent = item.category;
-    itemTitle.textContent = item.title;
-    document.querySelector("#itemLead").textContent = item.description;
-    document.querySelector("#itemDetails").textContent = item.details;
+  // Save button in the sidebar: same idea as the Save buttons on the cards.
+  detailSaveBtn.addEventListener("click", () => {
+    toggleSaved(detailSaveBtn, items[0].id);
+  });
 
-    const image = document.querySelector("#itemImage");
-    image.src = item.image;
-    image.alt = `Illustration of ${item.title}`;
-
-    document.querySelector("#itemHighlights").innerHTML =
-      item.highlights.map(text => `<li>${text}</li>`).join("");
-
-    document.querySelector("#specCategory").textContent = item.category;
-    document.querySelector("#specPrice").textContent = "$" + item.price.toFixed(2);
-    document.querySelector("#specCalories").textContent = `${item.calories} kcal`;
-    document.querySelector("#specPrep").textContent = `${item.prepMinutes} min`;
-    document.querySelector("#specDietary").textContent = item.dietary;
-
-    // Save button on the detail page: same idea as the Save buttons on the cards.
-    const detailSaveBtn = document.querySelector("#detailSaveBtn");
-    if (savedIds.includes(item.id)) {
-      detailSaveBtn.classList.add("is-saved");
-      detailSaveBtn.textContent = "Saved";
-      detailSaveBtn.setAttribute("aria-pressed", true);
-    }
-    detailSaveBtn.addEventListener("click", () => {
-      const isSaved = detailSaveBtn.classList.toggle("is-saved");
-      detailSaveBtn.textContent = isSaved ? "Saved" : "Save";
-      detailSaveBtn.setAttribute("aria-pressed", isSaved);
-      if (isSaved) {
-        savedIds.push(item.id);
-      } else {
-        savedIds.splice(savedIds.indexOf(item.id), 1);
-      }
-      saveValue("cafeSaved", savedIds);
-      savedCount.textContent = savedIds.length
-    });
-
-    // Read more / Show less: same idea as the Hide note button in the lab.
-    const itemDetails = document.querySelector("#itemDetails");
-    const readMoreBtn = document.querySelector("#readMoreBtn");
-    readMoreBtn.addEventListener("click", () => {
-      const isClamped = itemDetails.classList.toggle("is-clamped");
-      readMoreBtn.textContent = isClamped ? "Read more" : "Show less";
-      readMoreBtn.setAttribute("aria-expanded", !isClamped);
-    });
-  } else {
-    // The address names an item that does not exist.
-    document.title = "Item not found | UTM Cafe";
-    document.querySelector("#itemCategory").textContent = "Not found";
-    itemTitle.textContent = "We could not find that item";
-    document.querySelector("#itemLead").textContent = "Go back to the menu and choose an item from the list.";
-    document.querySelector(".detail-main .row").classList.add("d-none");
-  }
+  // FEATURE 4: READ MORE / SHOW LESS (same pattern as the Hide note button).
+  // Bootstrap's d-none class hides the extra paragraph until the button is clicked.
+  readMoreBtn.addEventListener("click", () => {
+    const isHidden = moreDetails.classList.toggle("d-none");
+    readMoreBtn.textContent = isHidden ? "Read more" : "Show less";
+    readMoreBtn.setAttribute("aria-expanded", !isHidden);
+  });
 }
+
