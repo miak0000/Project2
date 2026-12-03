@@ -2,13 +2,14 @@
 // Each item has: id, title, category, description, image, plus price, calories,
 // prepMinutes, dietary, highlights and details (my own fields).
 // Add a new object here and a new card appears with no HTML change.
+// The content of each item is generated from AI//
 const items = [
   {
     id: 1,
     title: "Oat Milk Latte",
     category: "Drinks",
     description: "Double espresso with steamed oat milk and a light foam.",
-    image: "Images/oat-milk-latte.jpg",
+    Image: "Images/oat-milk-latte.jpg",
     price: 4.75,
     calories: 190,
     prepMinutes: 4,

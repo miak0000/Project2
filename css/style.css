@@ -501,6 +501,10 @@ a:focus, button:focus, summary:focus, input:focus, select:focus, textarea:focus{
 
 .site-footer a{ color: white; }
 
+/* Sidebar heading starts level with the photo */
+#specHeading{
+    margin-top: 0;
+}
 
 /*  Desktop  */
 @media(min-width:768px){
