@@ -13,7 +13,7 @@
 </head>
 <body>
  <!-- 1. NAVBAR: brand, 3 links (drawer on phones), Dark mode, Saved -->
-    <header class="site header">
+    <header class="site-header">
         <nav class="navbar sm:navbar-expand" aria-label="Main">
             <div class="container">
                 <a class="navbar-brand" href="index.html">UTM Cafe</a>
@@ -25,17 +25,17 @@
                     </div>
                     <div class="drawer-body">
                         <ul class="nav navbar-nav">
-                            <li class="nav-link active" aria-current="page" href="index.html">Menu</a>
-                            <li class="nav-link" href="detail.html">Featured item</a>
-                            <li class="nav-link" href="contact.html">Contact</a>
-                            </ul>
+                            <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Menu</a></li>
+                            <li class="nav-item"><a class="nav-link" href="detail.html">Featured item</a></li>
+                            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                        </ul>
                      </div>
                 </dialog>
 
                 <div class="navbar-tools">
                     <p class="saved-pill">Saved: <span class="badge theme-primary" id="savedCount" aria-live="polite">0</span></p>
                     <button type="button" id="themeBtn" class="btn-subtle theme-secondary" aria-pressed="false">Dark mode</button>
-                    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="Open menu"></button>
+                    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="Open menu">
                         <span class="navbar-toggler-icon" aria-hidden="true"></span>
                     </button>
                 </div>
@@ -47,7 +47,6 @@
      <!-- 2. HERO / CAROUSEL (Bootstrap) -->
         <section class="cafe-hero" aria-label="pageTitle">
             <div class="container">
-                <div id="carouselExampleFade" class="carousel carousel-fade">
                     <div class="row g-5 align-items-center">
                         <div class="lg:col-6">
                             <p class="eyebrow">Student cafe</p>
@@ -94,9 +93,10 @@
                     </div>
                 </div>
             </div>
+            </div>
         </section>
 
-        <section class="container" aria-labelledby="menuHeading">
+        <section class="container" aria-labelledby="statsHeading">
             <h2 class="visually-hidden" id="statsHeading">Menu at a glance</h2>
             <dl class="stats-strip">
                 <div class="stat"><dt>Menu items</dt><dd id="statItems">0</dd></div>
@@ -127,25 +127,7 @@
             <div class="row g-4" id="tourList"></div>
         </section>
 
-        <!-- 5. DIALOG (Bootstrap: Components > Dialog). Every Details button opens this one dialog,
-             and main.js fills it with the item that was clicked -->
-        <dialog class="dialog" id="itemDialog" aria-labelledby="dialogTitle">
-            <div class="dialog-header">
-                <h2 class="dialog-title" id="dialogTitle">Item</h2>
-                <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-            </div>
-            <div class="dialog-body">
-                <img class="d-block w-100 ratio-4x3 object-fit-cover rounded-7 mb-3" id="dialogImage" src="images/oat-milk-latte.jpg" alt="">
-                <p class="dialog-meta" id="dialogMeta"></p>
-                <p id="dialogText"></p>
-            </div>
-            <div class="dialog-footer">
-                <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
-            </div>
-        </dialog>
-    </main>
-    
-    <!-- FOOTER: my own Flexbox (footer-inner) -->
+        
     <footer class="site-footer">
         <div class="container footer-inner">
             <p>&copy; 2026 UTM Cafe. CCT360 Project 2.</p>

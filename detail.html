@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UTM Cafe-Detail</title>
-    <link rel="icon" href="images/favicon.png" type="image/svg+xml">
+    <link rel="icon" href="images/favicon.png" type="image/png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
     <script type="module" src="js/bootstrap.bundle.min.js"></script>
@@ -13,7 +13,7 @@
 </head>
 <body>
  <!-- 1. NAVBAR: brand, 3 links (drawer on phones), Dark mode, Saved -->
-    <header class="site header">
+    <header class="site-header">
         <nav class="navbar md:navbar-expand" aria-label="Main">
             <div class="container">
                 <a class="navbar-brand" href="index.html">UTM Cafe</a>
@@ -26,10 +26,10 @@
                     <div class="drawer-body">
                          <ul class="nav navbar-nav">
                             <li class="nav-item">
-                                <a class="nav-link active" aria-current="page" href="index.html">Menu</a>
+                                <a class="nav-link" href="index.html">Menu</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="detail.html">Featured item</a>
+                                <a class="nav-link active" aria-current="page" href="detail.html">Featured item</a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" href="contact.html">Contact</a>
@@ -63,8 +63,6 @@
 
                 <h2>Overview</h2>
                 <p class="clamp-text is-clamped" id="itemDetails"></p>
-                <!-- Hidden with Bootstrap's d-none until Read more is clicked (same idea as the Hide note button) -->
-                <p class="overview-text d-none" id="moreDetails"></p>
                 <button type="button" class="btn-subtle theme-secondary" id="readMoreBtn" aria-expanded="false" aria-controls="itemDetails">Read more</button>
 
                 <h2>Key points</h2>
@@ -116,7 +114,7 @@
         <div class="container footer-inner">
             <p>&copy; 2026 UTM Cafe. CCT360 Project 2.</p>
             <ul class="footer-links">
-                <li><a href="https://github.com/YOUR-USERNAME/YOUR-REPO">GitHub</a></li>
+                <li><a href="https://github.com/miak0000/Project2">GitHub</a></li>
                 <li><a href="mailto:mia.kang@mail.utoronto.ca">Email</a></li>
             </ul>
         </div>

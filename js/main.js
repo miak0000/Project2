@@ -9,7 +9,7 @@ const openStatus = document.querySelector("#openStatus");
 
 // detail.html only
 const itemTitle = document.querySelector("#itemTitle");
-const moreDetails = document.querySelector("#moreDetails");
+const itemDetails = document.querySelector("#itemDetails");
 const readMoreBtn = document.querySelector("#readMoreBtn");
 const detailSaveBtn = document.querySelector("#detailSaveBtn");
 
@@ -96,14 +96,18 @@ function cardHTML(item) {
   const isSaved = savedIds.includes(item.id);
   return `
     <div class="col-12 md:col-6 lg:col-4">
-      <div class="card menu-card h-100">
-        <img class="card-img-top" src="${item.image}" alt="${item.title}" width="800" height="520">
-        <div class="card-body d-flex flex-column">
+        <div class="card menu-card h-100">
+          <img class="card-img-top ratio-4x3 object-fit-cover" src="${item.image}" alt="${item.title}">
+          <div class="card-body d-flex flex-column">
+          <div class="card-meta">
+            <span class="badge badge-subtle theme-primary">${item.category}</span>
+            <span class="card-price">${priceLabel(item.price)}</span>
+          </div>
           <h3 class="card-title">${item.title}</h3>
-          <p>${item.category} · ${priceLabel(item.price)}</p>
           <p>${item.description}</p>
           <div class="card-actions">
-            <a class="btn-outline theme-primary" href="detail.html?id=${item.id}">Details<span class="visually-hidden"> for ${item.title}</span></a>
+            <button type="button" class="btn-outline theme-primary details-btn" data-id="${item.id}"
+              data-bs-toggle="dialog" data-bs-target="#itemDialog">Details<span class="visually-hidden"> for ${item.title}</span></button>
             <button type="button" class="btn-solid theme-primary save-btn${isSaved ? " is-saved" : ""}"
               data-id="${item.id}" aria-pressed="${isSaved}">${isSaved ? "Saved" : "Save"}</button>
           </div>
@@ -120,7 +124,7 @@ function fillDialog(id) {
       document.querySelector("#dialogTitle").textContent = item.title;
       document.querySelector("#dialogMeta").textContent =
         `${item.category} · $${item.price} · ${item.calories} kcal · ${item.dietary}`;
-      document.querySelector("#dialogText").textContent = `${item.details} ${item.moreDetails}`;
+      document.querySelector("#dialogText").textContent = item.details;
       const dialogImage = document.querySelector("#dialogImage");
       dialogImage.src = item.image;
       dialogImage.alt = item.title;
@@ -153,8 +157,7 @@ function showFeatured() {
   itemTitle.textContent = item.title;
   document.querySelector("#itemCategory").textContent = `Featured · ${item.category}`;
   document.querySelector("#itemLead").textContent = item.description;
-  document.querySelector("#itemDetails").textContent = item.details;
-  moreDetails.textContent = item.moreDetails;
+  itemDetails.textContent = item.details;
 
   const itemImage = document.querySelector("#itemImage");
   itemImage.src = item.image;
@@ -230,12 +233,12 @@ if (itemTitle) {
     toggleSaved(detailSaveBtn, items[0].id);
   });
 
-  // FEATURE 4: READ MORE / SHOW LESS (same pattern as the Hide note button).
+  // Removing is-clamped shows the full text; adding it back cuts it to 2 lines.
   // Bootstrap's d-none class hides the extra paragraph until the button is clicked.
   readMoreBtn.addEventListener("click", () => {
-    const isHidden = moreDetails.classList.toggle("d-none");
-    readMoreBtn.textContent = isHidden ? "Read more" : "Show less";
-    readMoreBtn.setAttribute("aria-expanded", !isHidden);
+    const isClamped = itemDetails.classList.toggle("is-clamped");
+    readMoreBtn.textContent = isClamped ? "Read more" : "Show less";
+    readMoreBtn.setAttribute("aria-expanded", !isClamped);
   });
 }
 

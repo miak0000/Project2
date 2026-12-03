@@ -59,7 +59,7 @@ form.addEventListener("submit", event => {
 
   // - When valid: show "Thanks, <first name>! ..." in #confirmBox using
   //   textContent, remove d-none, and reset the form. No alert().
-  confirmBox.textContent = `Thanks, ${firstName.value.trim()}! We will reply soon.`;
+  confirmBox.textContent = `Thanks, ${firstName.value}! We will reply soon.`;
   confirmBox.classList.remove("d-none");
   form.reset();
   updateCount();
