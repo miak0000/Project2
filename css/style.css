@@ -29,7 +29,7 @@
   /* Override Bootstrap 6's primary theme with the cafe green */
   --bs-primary-base: var(--cafe-green-700);
   --bs-primary-bg: var(--cafe-green-700);
-  --bs-primary-fg: var(--cafe-green-700);
+  --bs-primary-fg: #ffffff/*var(--cafe-green-700);*/
   --bs-primary-fg-emphasis: var(--cafe-green-900);
   --bs-primary-bg-subtle: var(--cafe-green-100);
   --bs-primary-bg-muted: #c3dccf;
