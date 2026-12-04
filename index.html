@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>UTM Cafe</title>
-    <link rel="icon" href="Images/favicon.png" type="Image/png">
+    <link rel="icon" href="Images/favicon.png" type="image/png">
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/style.css">
     <script type="module" src="js/bootstrap.bundle.min.js"></script>
@@ -14,7 +14,7 @@
 <body>
  <!-- 1. NAVBAR: brand, 3 links (drawer on phones), Dark mode, Saved -->
     <header class="site-header">
-        <nav class="navbar sm:navbar-expand" aria-label="Main">
+        <nav class="navbar md:navbar-expand" aria-label="Main">
             <div class="container">
                 <a class="navbar-brand" href="index.html">UTM Cafe</a>
                 
@@ -45,7 +45,7 @@
 
     <main id="main">
      <!-- 2. HERO / CAROUSEL (Bootstrap) -->
-        <section class="cafe-hero" aria-label="pageTitle">
+        <section class="cafe-hero" aria-labelledby="pageTitle">
             <div class="container">
                     <div class="row g-5 align-items-center">
                         <div class="lg:col-6">
@@ -127,12 +127,28 @@
             <div class="row g-4" id="tourList"></div>
         </section>
 
+        <!-- DIALOG (Bootstrap: Components > Dialog). main.js fills it with the clicked item -->
+        <dialog class="dialog" id="itemDialog" aria-labelledby="dialogTitle">
+            <div class="dialog-header">
+                <h2 class="dialog-title" id="dialogTitle">Item</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+            </div>
+            <div class="dialog-body">
+                <img class="d-block w-100 ratio-4x3 object-fit-cover rounded-7 mb-3" id="dialogImage" src="Images/oat-milk-latte.jpg" alt="">
+                <p class="dialog-meta" id="dialogMeta"></p>
+                <p id="dialogText"></p>
+            </div>
+            <div class="dialog-footer">
+                <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
+            </div>
+        </dialog>
+    </main>
         
     <footer class="site-footer">
         <div class="container footer-inner">
             <p>&copy; 2026 UTM Cafe. CCT360 Project 2.</p>
             <ul class="footer-links">
-                <li><a href="https://github.com/YOUR-USERNAME/YOUR-REPO">GitHub</a></li>
+                <li><a href="https://github.com/miak0000/Project2">GitHub</a></li>
                 <li><a href="mailto:mia.kang@mail.utoronto.ca">Email</a></li>
             </ul>
         </div>
