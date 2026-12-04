@@ -1,4 +1,4 @@
-// Campus Cafe: contact.js runs on contact.html only.
+// UTM Cafe: contact.js runs on contact.html only.
 // It checks the form, shows our own error messages, shows a thank-you message,
 // and counts the characters in the message box.
 

@@ -1,5 +1,7 @@
+<!--Debugging:** I used ai to found the errors that broke my CSS (a stray block and an unclosed media query), the carousel id that didn't match its buttons, the image folder name that broke on GitHub Pages, the missing dialog that caused a console error, and the gap under the footer.-->
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -96,6 +98,21 @@
             </div>
         </section>
 
+        <!-- DIALOG (Bootstrap: Components > Dialog) -->
+        <!-- Details button pop up -->
+        <dialog class="dialog" id="exampleDialog" aria-labelledby="exampleDialogLabel">
+            <div class="dialog-header">
+                <h2 class="dialog-title" id="exampleDialogLabel">Menu item</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
+            </div>
+            <div class="dialog-body">
+                <p>See the price, calories, dietary information and full description of this item before you order at the counter.</p>
+            </div>
+            <div class="dialog-footer">
+                <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
+            </div>
+        </dialog>
+
         <section class="container" aria-labelledby="statsHeading">
             <h2 class="visually-hidden" id="statsHeading">Menu at a glance</h2>
             <dl class="stats-strip">
@@ -126,22 +143,6 @@
         <!-- JavaScript draws the cards here. Leave this container empty. -->
             <div class="row g-4" id="tourList"></div>
         </section>
-
-        <!-- DIALOG (Bootstrap: Components > Dialog). main.js fills it with the clicked item -->
-        <dialog class="dialog" id="itemDialog" aria-labelledby="dialogTitle">
-            <div class="dialog-header">
-                <h2 class="dialog-title" id="dialogTitle">Item</h2>
-                <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Close"></button>
-            </div>
-            <div class="dialog-body">
-                <img class="d-block w-100 ratio-4x3 object-fit-cover rounded-7 mb-3" id="dialogImage" src="Images/oat-milk-latte.jpg" alt="">
-                <p class="dialog-meta" id="dialogMeta"></p>
-                <p id="dialogText"></p>
-            </div>
-            <div class="dialog-footer">
-                <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
-            </div>
-        </dialog>
     </main>
         
     <footer class="site-footer">

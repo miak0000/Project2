@@ -1,5 +1,4 @@
-/*the color palette and spacing, radius, type, and Bootstrap overrides are found by AI*/
-
+/* color palette, spacing, radius are suggested by AI, but Ai only suggest the color palette of the website and the number of spacing and radius, I found and apply the Bootstrap code by myself. */
 :root {
     /* Colors */
   --cafe-green-900: #0f2f23;
@@ -46,9 +45,6 @@
   --muted-text: var(--cafe-ink-soft);
   --line: var(--cafe-line);
   --hero-bg: var(--cafe-green-900);
-
-  --bs-acc-bg: #ffffff; /*var(--cafe-green-700);*/
-  --bs-acc-fg: #000000;
 }
 
 /* Short names used in the rules below */
@@ -90,7 +86,7 @@
   --hero: #0b2219;
 }
 
-/* ---------- Base ---------- */
+/* website base*/
 * {
     box-sizing: border-box;
 }
@@ -511,10 +507,6 @@ a:focus, button:focus, summary:focus, input:focus, select:focus, textarea:focus{
     margin-top: 0;
 }
 
-.acccustom{
-    --bs-accordion-active-bg: var(--bs-acc-bg);
-    --bs-accordion-active-color: var(--bs-acc-fg);
-}
 /*  Desktop  */
 @media(min-width:768px){
     h1, .slide-title{ 

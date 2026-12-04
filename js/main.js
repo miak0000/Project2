@@ -40,37 +40,22 @@ function toggleSaved(btn, id) {
   }
   savedCount.textContent = savedIds.length;
 }
-// Show "Open now" or "Closed" in the hero, worked out from the current time.
+
+// Show "Open now" or "Closed now" in the hero, worked out from the current time.
 // Hours: Monday to Friday 8 AM to 6 PM, Saturday 10 AM to 4 PM, Sunday closed.
 function showOpenStatus() {
   const now = new Date();
-  const day = now.getDay();     // 0 is Sunday, 6 is Saturday
-  const hour = now.getHours();  // 0 to 23
-  let openHour = 8;
-  let closeHour = 18;
-  if (day === 6) {
-    openHour = 10;
-    closeHour = 16;
-  }
+  const day = now.getDay();     // 0 is Sunday, 1 is Monday ... 6 is Saturday
+  const hour = now.getHours();  // 0 to 23, so 2 PM is 14
 
   let isOpen = false;
-  let text = "";
-  if (day === 0) {
-    text = "Closed today, opens Monday at 8 AM";
-  } else if (hour < openHour) {
-    text = `Closed, opens today at ${openHour} AM`;
-  } else if (hour < closeHour) {
+  if (day >= 1 && day <= 5 && hour >= 8 && hour < 18) {
     isOpen = true;
-    text = `Open now, until ${closeHour - 12} PM`;
-  } else if (day === 5) {
-    text = "Closed, opens tomorrow at 10 AM";
-  } else if (day === 6) {
-    text = "Closed, opens Monday at 8 AM";
-  } else {
-    text = "Closed, opens tomorrow at 8 AM";
+  } else if (day === 6 && hour >= 10 && hour < 16) {
+    isOpen = true;
   }
 
-  openStatus.textContent = text;
+  openStatus.textContent = isOpen ? "Open now" : "Closed now";
   openStatus.classList.toggle("is-open", isOpen);
 }
 
@@ -107,29 +92,13 @@ function cardHTML(item) {
           <p>${item.description}</p>
           <div class="card-actions">
             <button type="button" class="btn-outline theme-primary details-btn" data-id="${item.id}"
-              data-bs-toggle="dialog" data-bs-target="#itemDialog">Details<span class="visually-hidden"> for ${item.title}</span></button>
-            <button type="button" class="btn-solid theme-primary save-btn${isSaved ? " is-saved" : ""}"
+              data-bs-toggle="dialog" data-bs-target="#exampleDialog">Details<span class="visually-hidden"> for ${item.title}</span></button>
+            <button type="button" class="btn-solid theme-primary save-btn${isSaved ? " is-saved" : ""}" 
               data-id="${item.id}" aria-pressed="${isSaved}">${isSaved ? "Saved" : "Save"}</button>
-          </div>
+            </div>
         </div>
       </div>
     </div>`;
-}
-
-// Put one item into the Details dialog. Bootstrap opens the dialog by itself
-// because the Details button has data-bs-toggle="dialog".
-function fillDialog(id) {
-  for (const item of items) {
-    if (item.id === id) {
-      document.querySelector("#dialogTitle").textContent = item.title;
-      document.querySelector("#dialogMeta").textContent =
-        `${item.category} · $${item.price} · ${item.calories} kcal · ${item.dietary}`;
-      document.querySelector("#dialogText").textContent = item.details;
-      const dialogImage = document.querySelector("#dialogImage");
-      dialogImage.src = item.image;
-      dialogImage.alt = item.title;
-    }
-  }
 }
 
 // - One update() function: filter the items, draw them, update #count.
@@ -160,8 +129,8 @@ function showFeatured() {
   itemDetails.textContent = item.details;
 
   const itemImage = document.querySelector("#itemImage");
-  itemImage.src = item.image;
-  itemImage.alt = item.title;
+  itemImage.setAttribute("src", item.image);
+  itemImage.setAttribute("alt", item.title);
 
   document.querySelector("#itemHighlights").innerHTML =
     item.highlights.map(text => `<li>${text}</li>`).join("");
@@ -195,10 +164,6 @@ if (tourList) {
     const saveBtn = event.target.closest(".save-btn");
     if (saveBtn) {
       toggleSaved(saveBtn, Number(saveBtn.dataset.id));
-    }
-    const detailsBtn = event.target.closest(".details-btn");
-    if (detailsBtn) {
-      fillDialog(Number(detailsBtn.dataset.id));
     }
   });
 
