@@ -2,7 +2,6 @@
 // Each item has: id, title, category, description, image, plus price, calories,
 // prepMinutes, dietary, highlights and details (my own fields).
 // Add a new object here and a new card appears with no HTML change.
-// I only wrote the first item, for the rest of the items I ask AI to generate them.//
 const items = [
   {
     id: 1,
